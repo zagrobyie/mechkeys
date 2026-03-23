@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MechKeys — искусство механических клавиатур</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at 20% 30%, #0a0a1a, #03030c);
+            color: #f0f0fc;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
+
+        /* кастомный скролл */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111122;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7c3aff;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a55eff;
+        }
+
+        /* общие контейнеры */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* плавающий фон с бликами */
+        .glow-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .glow-bg::before {
+            content: "";
+            position: absolute;
+            width: 70vmax;
+            height: 70vmax;
+            background: radial-gradient(circle, rgba(100, 60, 255, 0.2), transparent 70%);
+            top: -20%;
+            left: -20%;
+            animation: floatGlow 22s infinite alternate ease-in-out;
+        }
+        .glow-bg::after {
+            content: "";
+            position: absolute;
+            width: 80vmax;
+            height: 80vmax;
+            background: radial-gradient(circle, rgba(255, 80, 140, 0.12), transparent 70%);
+            bottom: -30%;
+            right: -20%;
+            animation: floatGlow2 19s infinite alternate ease-in-out;
+        }
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+            100% { transform: translate(8%, 10%) scale(1.2); opacity: 0.7; }
+        }
+        @keyframes floatGlow2 {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+            100% { transform: translate(-12%, -8%) scale(1.25); opacity: 0.6; }
+        }
+
+        /* стили шапки */
+        .navbar {
+            position: relative;
+            z-index: 20;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+            flex-wrap: wrap;
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(124, 58, 255, 0.3);
+        }
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #fff, #b77cff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            cursor: pointer;
+        }
+        .logo i {
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+            color: #a56eff;
+            margin-right: 6px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: #ddd9ff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.25s;
+            font-size: 1.05rem;
+            cursor: pointer;
+        }
+        .nav-links a:hover {
+            color: #c084fc;
+            text-shadow: 0 0 6px #a855f7;
+        }
+
+        /* hero секция */
+        .hero {
+            position: relative;
+            z-index: 10;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            padding: 60px 0;
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+        .hero-text {
+            flex: 1.2;
+        }
+        .hero-badge {
+            background: rgba(124, 58, 255, 0.2);
+            backdrop-filter: blur(12px);
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid rgba(124, 58, 255, 0.5);
+            margin-bottom: 24px;
+            letter-spacing: 0.3px;
+        }
+        .hero-text h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            background: linear-gradient(to right, #ffffff, #d9b4ff, #b77eff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #cbcbff;
+            max-width: 550px;
+            margin-bottom: 36px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: linear-gradient(95deg, #7c3aff, #a855f7);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 48px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 8px 20px rgba(124, 58, 255, 0.3);
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(124, 58, 255, 0.5);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #a56eff;
+            padding: 14px 32px;
+            border-radius: 48px;
+            font-weight: 600;
+            color: #e2d6ff;
+            text-decoration: none;
+            transition: 0.25s;
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            cursor: pointer;
+        }
+        .btn-outline:hover {
+            background: rgba(124, 58, 255, 0.2);
+            border-color: #c88eff;
+            color: white;
+        }
+        .hero-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+        .keyboard-art {
+            background: rgba(20, 15, 45, 0.6);
+            backdrop-filter: blur(16px);
+            border-radius: 48px;
+            padding: 20px 25px;
+            border: 1px solid rgba(124, 58, 255, 0.6);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.5), 0 0 20px rgba(124,58,255,0.3);
+            transform: rotate(2deg);
+            transition: all 0.4s;
+        }
+        .keyboard-art:hover {
+            transform: rotate(0deg) scale(1.02);
+            border-color: #b77eff;
+        }
+        .key-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 10px 0;
+        }
+        .key {
+            background: #191e2e;
+            width: 55px;
+            height: 55px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #ddd9ff;
+            box-shadow: 0 4px 0 #0b0e1a;
+            transition: 0.1s linear;
+        }
+        .key.space {
+            width: 200px;
+        }
+        .key.special {
+            background: linear-gradient(145deg, #2a2348, #1e193a);
+            color: #c084fc;
+        }
+
+        /* секция свитчей */
+        .section {
+            position: relative;
+            z-index: 10;
+            padding: 100px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.7rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff, #cc9eff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .section-sub {
+            text-align: center;
+            color: #a7a1d4;
+            max-width: 600px;
+            margin: 0 auto 60px auto;
+            font-size: 1.1rem;
+        }
+        .switches-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 35px;
+        }
+        .switch-card {
+            background: rgba(20, 18, 38, 0.55);
+            backdrop-filter: blur(12px);
+            border-radius: 38px;
+            padding: 30px 24px;
+            width: 280px;
+            text-align: center;
+            border: 1px solid rgba(124, 58, 255, 0.35);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .switch-card:hover {
+            transform: translateY(-12px);
+            border-color: #bc7cff;
+            box-shadow: 0 20px 35px -12px rgba(124, 58, 255, 0.4);
+            background: rgba(30, 24, 58, 0.7);
+        }
+        .switch-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        .switch-card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 12px;
+        }
+        .switch-card p {
+            color: #bbb5ec;
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+        }
+        .switch-tag {
+            background: #2d235a;
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* галерея/кастомизация */
+        .custom-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        .custom-item {
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 20px;
+            width: 280px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.25s;
+            cursor: pointer;
+        }
+        .custom-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(124, 58, 255, 0.5);
+        }
+        .custom-item i {
+            font-size: 3rem;
+            color: #c67eff;
+            margin-bottom: 20px;
+        }
+        .custom-item h4 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+        .custom-item p {
+            color: #bbb5ec;
+        }
+
+        /* цитата */
+        .quote-block {
+            background: linear-gradient(115deg, rgba(70, 40, 150, 0.3), rgba(20, 15, 45, 0.7));
+            border-radius: 60px;
+            padding: 55px 40px;
+            text-align: center;
+            border: 1px solid rgba(168, 85, 247, 0.5);
+            backdrop-filter: blur(12px);
+            margin: 30px 0;
+        }
+        .quote-block i {
+            font-size: 3rem;
+            color: #b87cff;
+            opacity: 0.7;
+        }
+        .quote-text {
+            font-size: 1.7rem;
+            font-weight: 500;
+            margin: 20px 0;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* форматные карточки */
+        .format-card {
+            background: rgba(25, 20, 48, 0.6);
+            border-radius: 32px;
+            padding: 20px 28px;
+            width: 260px;
+            text-align: center;
+            backdrop-filter: blur(8px);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .format-card:hover {
+            transform: translateY(-8px);
+            background: rgba(35, 28, 65, 0.7);
+            border: 1px solid rgba(124, 58, 255, 0.5);
+        }
+        .format-card i {
+            font-size: 2.5rem;
+            color: #b77eff;
+            margin-bottom: 16px;
+        }
+        .format-card h3 {
+            margin: 16px 0 10px;
+            font-size: 1.5rem;
+        }
+        .format-card p {
+            color: #bbb5ec;
+            font-size: 0.9rem;
+        }
+        .formats-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 28px;
+            margin-top: 20px;
+        }
+
+        /* модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .modal-content {
+            background: linear-gradient(135deg, rgba(30, 25, 55, 0.95), rgba(20, 15, 45, 0.95));
+            border-radius: 48px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid rgba(124, 58, 255, 0.5);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            transform: scale(0.9);
+            animation: scaleIn 0.3s ease forwards;
+        }
+        @keyframes scaleIn {
+            to { transform: scale(1); }
+        }
+        .modal-content h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff, #cc9eff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .modal-content p {
+            color: #cbcbff;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .modal-close {
+            background: linear-gradient(95deg, #7c3aff, #a855f7);
+            border: none;
+            padding: 12px 32px;
+            border-radius: 48px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .modal-close:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(124, 58, 255, 0.4);
+        }
+
+        /* уведомление */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(95deg, #7c3aff, #a855f7);
+            padding: 12px 24px;
+            border-radius: 48px;
+            color: white;
+            font-weight: 600;
+            z-index: 1001;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* подвал */
+        .footer {
+            position: relative;
+            z-index: 10;
+            border-top: 1px solid rgba(124, 58, 255, 0.3);
+            padding: 50px 0 30px;
+            text-align: center;
+            color: #9f97da;
+        }
+
+        /* анимация появления */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(25px);
+            animation: fadeUp 0.8s forwards;
+        }
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 950px) {
+            .hero-text h1 { font-size: 2.8rem; }
+            .navbar { flex-direction: column; gap: 15px; }
+            .nav-links { gap: 1.5rem; }
+            .container { padding: 0 24px; }
+            .key { width: 40px; height: 40px; font-size: 0.9rem; }
+            .key.space { width: 140px; }
+        }
+        @media (max-width: 700px) {
+            .hero-text h1 { font-size: 2.2rem; }
+            .quote-text { font-size: 1.2rem; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="glow-bg"></div>
+
+<nav class="container navbar">
+    <div class="logo" onclick="scrollToTop()">
+        <i class="fas fa-keyboard"></i> MECHKEYS
+    </div>
+    <div class="nav-links">
+        <a onclick="scrollToSection('home')">Главная</a>
+        <a onclick="scrollToSection('switches')">Свитчи</a>
+        <a onclick="scrollToSection('custom')">Кастомизация</a>
+        <a onclick="showNotification('Скоро здесь будет сообщество!')">Сообщество</a>
+    </div>
+</nav>
+
+<main>
+    <!-- Hero -->
+    <div id="home" class="container hero">
+        <div class="hero-grid">
+            <div class="hero-text fade-up" style="animation-delay: 0.1s">
+                <div class="hero-badge">
+                    <i class="fas fa-microchip"></i> Тактильный кайф
+                </div>
+                <h1>Твой идеальный <br> звук и отклик</h1>
+                <p>Механические клавиатуры — это симбиоз искусства, инженерии и безграничной персонализации. Погрузись в мир премиальных свитчей, уникальных кейкапов и глубокого кастома.</p>
+                <div class="btn-group">
+                    <button class="btn-primary" onclick="openModal('build')"><i class="fas fa-magic"></i> Собрать свою</button>
+                    <button class="btn-outline" onclick="openModal('sound')"><i class="fas fa-headphones-alt"></i> Сравнить звук</button>
+                </div>
+            </div>
+            <div class="hero-visual fade-up" style="animation-delay: 0.2s">
+                <div class="keyboard-art">
+                    <div class="key-row">
+                        <div class="key">ESC</div><div class="key">1</div><div class="key">2</div><div class="key">3</div><div class="key">4</div><div class="key">5</div>
+                    </div>
+                    <div class="key-row">
+                        <div class="key">Q</div><div class="key">W</div><div class="key">E</div><div class="key">R</div><div class="key">T</div><div class="key">Y</div>
+                    </div>
+                    <div class="key-row">
+                        <div class="key special">A</div><div class="key special">S</div><div class="key special">D</div><div class="key special">F</div><div class="key special">G</div><div class="key special">H</div>
+                    </div>
+                    <div class="key-row">
+                        <div class="key space"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Типы свитчей -->
+    <div id="switches" class="section">
+        <div class="container">
+            <div class="section-title">🎮 Сердце клавиатуры — свитчи</div>
+            <div class="section-sub">Линейные, тактильные, кликающие — выбери свой характер нажатия</div>
+            <div class="switches-grid">
+                <div class="switch-card" onclick="openSwitchModal('linear')">
+                    <div class="switch-icon"><i class="fas fa-tint"></i></div>
+                    <h3>Линейные</h3>
+                    <p>Плавный ход без тактильной отдачи. Идеально для гейминга и быстрой печати.</p>
+                    <span class="switch-tag">🧈 Маслянистый звук</span>
+                </div>
+                <div class="switch-card" onclick="openSwitchModal('tactile')">
+                    <div class="switch-icon"><i class="fas fa-hand-peace"></i></div>
+                    <h3>Тактильные</h3>
+                    <p>Легкая выпуклость при нажатии. Чёткая обратная связь для программистов.</p>
+                    <span class="switch-tag">✍️ Уверенный отклик</span>
+                </div>
+                <div class="switch-card" onclick="openSwitchModal('clicky')">
+                    <div class="switch-icon"><i class="fas fa-volume-up"></i></div>
+                    <h3>Кликающие</h3>
+                    <p>Акустический щелчок с тактильностью. Ностальгический характер и драйв.</p>
+                    <span class="switch-tag">🎙️ Классика clicky</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Преимущества кастома -->
+    <div id="custom" class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="section-title">✨ Персональная эстетика</div>
+            <div class="section-sub">От материала корпуса до легендарных кейкапов — собери клавиатуру мечты</div>
+            <div class="custom-grid">
+                <div class="custom-item" onclick="showNotification('Кейкапы: PBT, ABS, artisan — выбери свой стиль!')">
+                    <i class="fas fa-palette"></i>
+                    <h4>Кейкапы</h4>
+                    <p>PBT, ABS, artisan — градиенты, аниме, ретро стиль.</p>
+                </div>
+                <div class="custom-item" onclick="showNotification('Смазка свитчей — искусство, которое меняет звук и ощущения!')">
+                    <i class="fas fa-fill-drip"></i>
+                    <h4>Смазка свитчей</h4>
+                    <p>Ручная любрикация для невероятной плавности и звука ASMR.</p>
+                </div>
+                <div class="custom-item" onclick="showNotification('Звукоизоляция: пены, поролон, силикон — добейся идеального thock!')">
+                    <i class="fas fa-waveform"></i>
+                    <h4>Звуковая изоляция</h4>
+                    <p>Пены, поролон, силикон — твой идеальный thock или clack.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Цитата комьюнити -->
+    <div class="container">
+        <div class="quote-block">
+            <i class="fas fa-quote-right"></i>
+            <div class="quote-text">«Механическая клавиатура — это не просто периферия, это продолжение вашего стиля и ритма. Каждый клик — эмоция.»</div>
+            <div style="margin-top: 10px;">— Сообщество MechKeys</div>
+        </div>
+    </div>
+
+    <!-- Современные тренды: что выбрать -->
+    <div class="section">
+        <div class="container">
+            <div class="section-title">⚡ Топ-3 формата</div>
+            <div class="section-sub">60%, TKL или полноразмер — компактность или функционал</div>
+            <div class="formats-wrapper">
+                <div class="format-card" onclick="openFormatModal('60%')">
+                    <i class="fas fa-keyboard"></i>
+                    <h3>60%</h3>
+                    <p>Максимум свободы, минимализм, идеален для FPS и чистого стола.</p>
+                </div>
+                <div class="format-card" onclick="openFormatModal('TKL')">
+                    <i class="fas fa-expand-alt"></i>
+                    <h3>TKL</h3>
+                    <p>Классика без нампада, баланс размера и стрелок/навигации.</p>
+                </div>
+                <div class="format-card" onclick="openFormatModal('Full-size')">
+                    <i class="fas fa-calculator"></i>
+                    <h3>Full-size</h3>
+                    <p>Максимальная продуктивность, цифровой блок, офис и работа.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p><i class="fas fa-keyboard"></i> MechKeys — сообщество ценителей тактильного совершенства</p>
+        <p style="margin-top: 15px; font-size: 0.85rem;">© 2025 | Вдохновение в каждом нажатии</p>
+    </div>
+</footer>
+
+<!-- Модальное окно -->
+<div id="modal" class="modal" onclick="closeModalOnBackground(event)">
+    <div class="modal-content">
+        <h3 id="modalTitle"></h3>
+        <p id="modalText"></p>
+        <button class="modal-close" onclick="closeModal()">Закрыть</button>
+    </div>
+</div>
+
+<!-- Уведомление -->
+<div id="notification" class="notification"></div>
+
+<script>
+    // Функции для модального окна
+    function openModal(type) {
+        const modal = document.getElementById('modal');
+        const title = document.getElementById('modalTitle');
+        const text = document.getElementById('modalText');
+        
+        if (type === 'build') {
+            title.textContent = '🏗️ Сборка клавиатуры';
+            text.textContent = 'Выбери свой путь: корпус, плата, свитчи, кейкапы. Индивидуальная сборка открывает мир безграничных возможностей! Скоро здесь будет конструктор.';
+        } else if (type === 'sound') {
+            title.textContent = '🎵 Сравнение звука';
+            text.textContent = 'Линейные — тихий "thock", тактильные — приятный "click", кликающие — звонкий "clack". Выбери свой любимый звук!';
+        }
+        
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function openSwitchModal(type) {
+        const modal = document.getElementById('modal');
+        const title = document.getElementById('modalTitle');
+        const text = document.getElementById('modalText');
+        
+        if (type === 'linear') {
+            title.textContent = '🎯 Линейные свитчи';
+            text.textContent = 'Плавные, предсказуемые, без тактильной отдачи. Идеальны для геймеров и тех, кто ценит мягкость. Популярные модели: Cherry MX Red, Gateron Yellow.';
+        } else if (type === 'tactile') {
+            title.textContent = '✋ Тактильные свитчи';
+            text.textContent = 'Чувствительная выпуклость в середине хода. Лучший выбор для программистов и писателей. Популярные модели: Cherry MX Brown, Holy Panda.';
+        } else if (type === 'clicky') {
+            title.textContent = '🔊 Кликающие свитчи';
+            text.textContent = 'Громкий щелчок и тактильный отклик. Создают атмосферу ретро-терминала. Популярные модели: Cherry MX Blue, Kailh Box White.';
+        }
+        
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function openFormatModal(format) {
+        const modal = document.getElementById('modal');
+        const title = document.getElementById('modalTitle');
+        const text = document.getElementById('modalText');
+        
+        title.textContent = `📐 Формат ${format}`;
+        
+        if (format === '60%') {
+            text.textContent = 'Компактный формат без стрелок и F-ряда. Идеален для путешествий и минимализма. Самый популярный среди энтузиастов!';
+        } else if (format === 'TKL') {
+            text.textContent = 'TenKeyLess — без цифрового блока, но со стрелками и навигацией. Отличный баланс функциональности и компактности.';
+        } else if (format === 'Full-size') {
+            text.textContent = 'Полноразмерная клавиатура с цифровым блоком. Лучший выбор для работы с числами и офисных задач.';
+        }
+        
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeModal() {
+        const modal = document.getElementById('modal');
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+    
+    function closeModalOnBackground(event) {
+        if (event.target === document.getElementById('modal')) {
+            closeModal();
+        }
+    }
+    
+    // Уведомления
+    let notificationTimeout;
+    function showNotification(message) {
+        const notification = document.getElementById('notification');
+        notification.textContent = message;
+        notification.classList.add('show');
+        
+        clearTimeout(notificationTimeout);
+        notificationTimeout = setTimeout(() => {
+            notification.classList.remove('show');
+        }, 3000);
+    }
+    
+    // Плавная прокрутка к секциям
+    function scrollToSection(sectionId) {
+        const element = document.getElementById(sectionId);
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (sectionId === 'home') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+    
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    // Анимация появления элементов при скролле
+    const fadeElements = document.querySelectorAll('.switch-card, .custom-item, .quote-block, .format-card');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.2, rootMargin: "0px 0px -20px 0px" });
+    
+    fadeElements.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(25px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+    
+    // Убеждаемся, что hero элементы видны сразу
+    document.querySelectorAll('.hero-text, .hero-visual').forEach(el => {
+        el.style.opacity = '1';
+    });
+    
+    // Добавляем интерактивности клавишам на клавиатуре-арте
+    const keys = document.querySelectorAll('.key');
+    keys.forEach(key => {
+        key.addEventListener('click', function() {
+            const keyText = this.textContent || 'пробел';
+            showNotification(`Клавиша ${keyText} — отличный выбор! 🎹`);
+            this.style.transform = 'translateY(2px)';
+            setTimeout(() => {
+                this.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    });
+</script>
+</body>
+</html>
